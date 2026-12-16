@@ -55,7 +55,7 @@ Set `tileTheme` in the deployment configuration.
 export const tileTheme = 'greenonly';
 ```
 
-The monochrome theme extracts color boundaries from the downloaded tiles and caches the result. It loads a PNG decoder built from `fast-png@8.0.0`. See the [third-party license notices](./THIRD_PARTY_LICENSES). While zooming, the provider scales cached tiles and replaces them as tiles at the new zoom level arrive.
+The monochrome theme requires a runtime that exposes `createImageProcessor()` with `edges()` and `colorize()` to map providers. The runtime decodes the tiles, traces boundaries in the basemap, and tints the annotation layer while preserving its transparency. The provider caches the resulting bitmaps and scales them while tiles at the new zoom level arrive.
 
 ## Troubleshooting
 

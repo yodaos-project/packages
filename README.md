@@ -47,4 +47,4 @@ When opening a pull request, explain how you verified the change in an AIUI app 
 
 The project is released under the [MIT License](./LICENSE).
 
-The Tianditu package includes a PNG decoder with its [third-party license notices](./@rokid/tianditu-map/THIRD_PARTY_LICENSES). The Geovis package prepares its SDK Worker from the version pinned in the [package lockfile](./@rokid/geovis-map/package-lock.json).
+The Geovis package prepares its SDK Worker from the version pinned in the [package lockfile](./@rokid/geovis-map/package-lock.json).

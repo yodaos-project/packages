@@ -15,6 +15,9 @@ export default async function createMapProvider(host) {
   if (tileTheme !== 'default' && tileTheme !== 'greenonly') {
     throw new Error('天地图 tileTheme 只支持 default 和 greenonly');
   }
+  if (tileTheme === 'greenonly' && typeof createImageProcessor !== 'function') {
+    throw new Error('天地图单绿主题需要支持 edges 和 colorize 的图像处理 API');
+  }
   const styleTile =
     tileTheme === 'greenonly' ? (await import('./greenonly.js')).default : undefined;
   const { default: createTidituMap } = await import('./provider.js');

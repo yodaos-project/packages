@@ -85,7 +85,7 @@ async function fetchTile({ layer, z, x, y }, apiKey, signal, styleTile) {
     throw new TileAccessError(`天地图拒绝 WMTS 请求（HTTP ${response.status}）`);
   }
   if (!response.ok) throw new Error(`天地图瓦片请求失败（HTTP ${response.status}）`);
-  return styleTile(await response.blob(), layer);
+  return styleTile(await response.blob(), layer, signal);
 }
 
 export default function createTidituMap(
