@@ -1,0 +1,14 @@
+{
+  "name": "@rokid/geovis-map",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "prepare": "node scripts/prepare-sdk.mjs"
+  },
+  "devDependencies": {
+    "@gvol-org/open-mapbox-sdk": "1.0.3"
+  }
+}

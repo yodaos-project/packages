@@ -1,0 +1,7 @@
+{
+  "name": "@rokid/tianditu-map",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  }
+}
