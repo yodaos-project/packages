@@ -1,6 +1,22 @@
-# 天地图 Host Package
+# Tianditu Map for Ink
 
-从 `@rokid/tianditu-map` 导入 `TidituMap`，绑定到 Ink 的地图组件。
+`@rokid/tianditu-map` exports `TidituMap`, a provider for Ink's `<map>` component. It combines the Tianditu Web Mercator basemap (`vec_w`) with its Chinese annotation layer (`cva_w`). The WMTS service delivers these layers as 256 × 256 rendered image tiles. The provider supports zoom levels 1–18.
+
+## Configuration
+
+Use an [Ink build with map provider support](../../README.md#requirements) and a Tianditu key authorized for native WMTS requests. From the repository root, copy the [configuration template](./deployment-config.example.js).
+
+```sh
+mkdir -p @rokid/tianditu-map/.ink-private
+cp @rokid/tianditu-map/deployment-config.example.js \
+  @rokid/tianditu-map/.ink-private/deployment-config.js
+```
+
+Edit `.ink-private/deployment-config.js` inside the package so its default export is a function that returns a non-empty key string or a promise for one. For a managed deployment, the function can fetch the key from your authenticated HTTPS endpoint. Keep the deployment configuration in the ignored `.ink-private` directory.
+
+## Usage
+
+Save this page as `tianditu.ink` at the repository root.
 
 ```ink
 <script setup>
@@ -22,37 +38,25 @@ export default {
 </page>
 ```
 
-底图使用天地图 Web 墨卡托 WMTS 的 `vec_w`，上面叠加中文注记
-`cva_w`。天地图将这套线划地图称为矢量底图，WMTS `GetTile` 提供已渲染的
-256 × 256 图片。本包用 `fetch` 和 `createImageBitmap` 读取瓦片并提交给
-Ink 绘制。支持 1–18 级缩放。
+```sh
+ink-open --host-packages-dir ./@rokid --networking-transport native tianditu.ink
+```
 
-## 地图主题
+## Map themes
 
-在部署配置中导出 `tileTheme`。使用 `default` 显示天地图原样瓦片，或使用
-`greenonly` 显示适合单绿眼镜的黑底轮廓与绿色中文注记。
+Set `tileTheme` in the deployment configuration.
+
+| Value       | Appearance                                                |
+| ----------- | --------------------------------------------------------- |
+| `default`   | Original Tianditu tiles and labels                        |
+| `greenonly` | Green outlines and labels on black for monochrome glasses |
 
 ```js
 export const tileTheme = 'greenonly';
 ```
 
-单绿主题在瓦片下载后提取颜色边界，处理好的图片随瓦片一起缓存。PNG 解码器
-打包自 fast-png 8.0.0，仅在单绿主题加载，许可证见
-[THIRD_PARTY_LICENSES](./THIRD_PARTY_LICENSES)。
+The monochrome theme extracts color boundaries from the downloaded tiles and caches the result. It loads a PNG decoder built from `fast-png@8.0.0`. See the [third-party license notices](./THIRD_PARTY_LICENSES). While zooming, the provider scales cached tiles and replaces them as tiles at the new zoom level arrive.
 
-缩放时先按新比例显示已有缓存瓦片，再用逐张就绪的新瓦片覆盖。
+## Troubleshooting
 
-## 部署
-
-在包内创建 `.ink-private/deployment-config.js`。以
-[配置示例](./deployment-config.example.js)为起点，默认导出一个返回 key
-字符串的异步函数，由函数调用平台鉴权后的 HTTPS 接口。选择授权原生 WMTS
-请求的 key。浏览器端 key 在原生环境可能返回权限类型错误 `301012`。
-
-`provider` 需要 [Ink #990](https://github.com/jsar-project/ink/pull/990) 的支持。从本仓库根目录运行时，可以挂载 `./@rokid` 目录。
-
-```sh
-ink-open --host-packages-dir ./@rokid /path/to/demo.ink
-```
-
-[天地图地图服务](http://lbs.tianditu.gov.cn/server/MapService.html)
+If WMTS requests fail with error `301012`, verify that the key's application type allows native requests. Browser-only keys can return this error when used from Ink. [Tianditu WMTS layer and key reference](https://heilongjiang.tianditu.gov.cn/iportal/iClient/forJavaScript/docs/openlayers/ol.source.Tianditu.html)

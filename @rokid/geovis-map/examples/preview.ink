@@ -24,8 +24,8 @@ export default {
 <page>
   <view class="page">
     <view class="header">
-      <text class="title">杭州地图</text>
-      <text class="level">缩放 {{zoom}}</text>
+      <text class="title">Hangzhou Map</text>
+      <text class="level">Zoom {{zoom}}</text>
     </view>
     <map
       class="map"
@@ -38,9 +38,9 @@ export default {
     />
     <text class="error" ink:if="{{error}}">{{error}}</text>
     <view class="toolbar">
-      <button class="zoom" bindtap="zoomOut" disabled="{{zoom <= 13}}">缩小</button>
-      <button class="zoom" bindtap="zoomIn" disabled="{{zoom >= 18}}">放大</button>
-      <text class="source">星图地球</text>
+      <button class="zoom" bindtap="zoomOut" disabled="{{zoom <= 13}}">Zoom out</button>
+      <button class="zoom" bindtap="zoomIn" disabled="{{zoom >= 18}}">Zoom in</button>
+      <text class="source">Geovis Earth</text>
     </view>
   </view>
 </page>

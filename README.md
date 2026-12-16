@@ -1,14 +1,48 @@
-# YodaOS 官方 Packages
+# YodaOS Packages
 
-这里维护 YodaOS 官方提供的 Ink 扩展包。应用可以从包入口导入地图 provider，并将它传给 `<map>` 的 `provider` 属性。
+Official host packages for Ink, the YodaOS runtime for AI glasses. This repository includes map providers that Ink apps can pass to the `<map>` component. The host supplies each package and its service credentials, while the app selects the provider.
 
-| 包 | 导出 | 底图 |
-| --- | --- | --- |
-| [`@rokid/tianditu-map`](./@rokid/tianditu-map) | `TidituMap` | 天地图 WMTS 底图与中文注记，支持单绿主题 |
-| [`@rokid/geovis-map`](./@rokid/geovis-map) | `GeovisMap` | 星图地球 PBF 矢量瓦片，绘制单绿线框和街道名称 |
+## Packages
 
-## 接入
+| Package                                        | Provider export | Map data                                                                                     |
+| ---------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------- |
+| [`@rokid/tianditu-map`](./@rokid/tianditu-map) | `TidituMap`     | Tianditu WMTS images with Chinese labels and an optional monochrome green theme              |
+| [`@rokid/geovis-map`](./@rokid/geovis-map)     | `GeovisMap`     | Geovis Earth PBF vector tiles rendered as green road and building outlines with street names |
 
-使用包含 `<map provider>` 支持的 Ink 版本。[Ink #990](https://github.com/jsar-project/ink/pull/990)
+## Requirements
 
-按对应包的 README 准备服务授权和本地部署配置。使用 GeovisMap 时，先在包目录运行 `npm ci`，安装脚本会准备官方 SDK Worker。使用 `ink-open` 调试时，从仓库根目录传入 `--host-packages-dir ./@rokid`。
+- An Ink build with host package loading and support for `<map provider>`. For local previews, have the `ink-open` desktop simulator available on your `PATH`.
+- Credentials for the map service you want to use. Each package guide describes the required permissions and deployment configuration.
+- Node.js and npm for preparing the Geovis SDK Worker.
+
+## Quick start
+
+Clone the repository and prepare the Geovis example.
+
+```sh
+git clone https://github.com/yodaos-project/packages.git
+cd packages
+(cd @rokid/geovis-map && npm ci)
+mkdir -p @rokid/geovis-map/.ink-private
+cp @rokid/geovis-map/deployment-config.example.js \
+  @rokid/geovis-map/.ink-private/deployment-config.js
+```
+
+Edit the copied configuration to return an authorized Geovis token. Then run the included example from the repository root.
+
+```sh
+ink-open --host-packages-dir ./@rokid --networking-transport native \
+  --theme yodaos-sprite-greenonly @rokid/geovis-map/examples/preview.ink
+```
+
+For Tianditu setup and a minimal Ink page, see the [Tianditu package guide](./@rokid/tianditu-map/README.md).
+
+## Contributing
+
+Use [GitHub Issues](https://github.com/yodaos-project/packages/issues) to report package bugs or propose changes. For map rendering issues, include the provider, Ink revision, host platform, theme, and steps to reproduce. Redact credentials from URLs and logs before posting them.
+
+When opening a pull request, explain how you verified the change in Ink and update the package guide for any change to setup, configuration, or public exports.
+
+## Third-party components
+
+The Tianditu package includes a PNG decoder with its [third-party license notices](./@rokid/tianditu-map/THIRD_PARTY_LICENSES). The Geovis package prepares its SDK Worker from the version pinned in the [package lockfile](./@rokid/geovis-map/package-lock.json).
