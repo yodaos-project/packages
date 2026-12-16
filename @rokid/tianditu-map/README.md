@@ -1,10 +1,10 @@
-# Tianditu Map for Ink
+# Tianditu Map for AIUI
 
-`@rokid/tianditu-map` exports `TidituMap`, a provider for Ink's `<map>` component. It combines the Tianditu Web Mercator basemap (`vec_w`) with its Chinese annotation layer (`cva_w`). The WMTS service delivers these layers as 256 × 256 rendered image tiles. The provider supports zoom levels 1–18.
+`@rokid/tianditu-map` exports `TidituMap`, a provider for AIUI's `<map>` component. It combines the Tianditu Web Mercator basemap (`vec_w`) with its Chinese annotation layer (`cva_w`). The WMTS service delivers these layers as 256 × 256 rendered image tiles. The provider supports zoom levels 1–18.
 
 ## Configuration
 
-Use an [Ink build with map provider support](../../README.md#requirements) and a Tianditu key authorized for native WMTS requests. From the repository root, copy the [configuration template](./deployment-config.example.js).
+Use an [AIUI-compatible runtime with map provider support](../../README.md#requirements) and a Tianditu key authorized for native WMTS requests. From the repository root, copy the [configuration template](./deployment-config.example.js).
 
 ```sh
 mkdir -p @rokid/tianditu-map/.ink-private
@@ -59,4 +59,4 @@ The monochrome theme extracts color boundaries from the downloaded tiles and cac
 
 ## Troubleshooting
 
-If WMTS requests fail with error `301012`, verify that the key's application type allows native requests. Browser-only keys can return this error when used from Ink. [Tianditu WMTS layer and key reference](https://heilongjiang.tianditu.gov.cn/iportal/iClient/forJavaScript/docs/openlayers/ol.source.Tianditu.html)
+If WMTS requests fail with error `301012`, verify that the key's application type allows native requests. Browser-only keys can return this error when used by a native host. [Tianditu WMTS layer and key reference](https://heilongjiang.tianditu.gov.cn/iportal/iClient/forJavaScript/docs/openlayers/ol.source.Tianditu.html)

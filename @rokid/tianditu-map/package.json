@@ -1,5 +1,6 @@
 {
   "name": "@rokid/tianditu-map",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./index.js"

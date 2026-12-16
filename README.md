@@ -1,6 +1,6 @@
-# YodaOS Packages
+# YodaOS AIUI Packages
 
-Official host packages for Ink, the YodaOS runtime for AI glasses. This repository includes map providers that Ink apps can pass to the `<map>` component. The host supplies each package and its service credentials, while the app selects the provider.
+Official host packages for [AIUI](https://open.rokid.com/aiui), the framework for building agents on Rokid AI glasses. This repository includes map providers that AIUI apps can pass to the `<map>` component. The host supplies each package and its service credentials, while the app selects the provider.
 
 ## Packages
 
@@ -11,7 +11,7 @@ Official host packages for Ink, the YodaOS runtime for AI glasses. This reposito
 
 ## Requirements
 
-- An Ink build with host package loading and support for `<map provider>`. For local previews, have the `ink-open` desktop simulator available on your `PATH`.
+- An AIUI-compatible runtime with host package loading and support for `<map provider>`. For local previews, have the `ink-open` desktop simulator available on your `PATH`.
 - Credentials for the map service you want to use. Each package guide describes the required permissions and deployment configuration.
 - Node.js and npm for preparing the Geovis SDK Worker.
 
@@ -35,14 +35,16 @@ ink-open --host-packages-dir ./@rokid --networking-transport native \
   --theme yodaos-sprite-greenonly @rokid/geovis-map/examples/preview.ink
 ```
 
-For Tianditu setup and a minimal Ink page, see the [Tianditu package guide](./@rokid/tianditu-map/README.md).
+For Tianditu setup and a minimal AIUI page, see the [Tianditu package guide](./@rokid/tianditu-map/README.md).
 
 ## Contributing
 
-Use [GitHub Issues](https://github.com/yodaos-project/packages/issues) to report package bugs or propose changes. For map rendering issues, include the provider, Ink revision, host platform, theme, and steps to reproduce. Redact credentials from URLs and logs before posting them.
+Use [GitHub Issues](https://github.com/yodaos-project/packages/issues) to report package bugs or propose changes. For map rendering issues, include the provider, runtime version, host platform, theme, and steps to reproduce. Redact credentials from URLs and logs before posting them.
 
-When opening a pull request, explain how you verified the change in Ink and update the package guide for any change to setup, configuration, or public exports.
+When opening a pull request, explain how you verified the change in an AIUI app and update the package guide for any change to setup, configuration, or public exports.
 
-## Third-party components
+## License
+
+The project is released under the [MIT License](./LICENSE).
 
 The Tianditu package includes a PNG decoder with its [third-party license notices](./@rokid/tianditu-map/THIRD_PARTY_LICENSES). The Geovis package prepares its SDK Worker from the version pinned in the [package lockfile](./@rokid/geovis-map/package-lock.json).

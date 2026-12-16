@@ -1,10 +1,10 @@
-# Geovis Earth Map for Ink
+# Geovis Earth Map for AIUI
 
-`@rokid/geovis-map` exports `GeovisMap`, a provider for Ink's `<map>` component. It draws road and building outlines in green on black and places street names from Geovis Earth PBF vector tiles. The Geovis service provides worldwide coverage at zoom level 13 and mainland China coverage at levels 14–18. [Geovis PBF API documentation](https://open.geovisearth.com/support/document?detail=client&docId=1000003)
+`@rokid/geovis-map` exports `GeovisMap`, a provider for AIUI's `<map>` component. It draws road and building outlines in green on black and places street names from Geovis Earth PBF vector tiles. The Geovis service provides worldwide coverage at zoom level 13 and mainland China coverage at levels 14–18. [Geovis PBF API documentation](https://open.geovisearth.com/support/document?detail=client&docId=1000003)
 
 ## Setup
 
-Use an [Ink build with map provider support](../../README.md#requirements) and a static Geovis token with **Vector Map (PBF)** access. The pan gesture in the preview also requires `enable-pan` support. Run these commands from the repository root.
+Use an [AIUI-compatible runtime with map provider support](../../README.md#requirements) and a static Geovis token with **Vector Map (PBF)** access. The pan gesture in the preview also requires `enable-pan` support. Run these commands from the repository root.
 
 ```sh
 (cd @rokid/geovis-map && npm ci)
@@ -51,4 +51,4 @@ ink-open --host-packages-dir ./@rokid --networking-transport native \
 
 The provider decodes PBF tiles in QuickJS and caches the rendered outlines. It moves cached tiles during a pan and scales them during zoom, then replaces them as new tiles arrive. Street labels move with the map and their layout is recalculated when the view settles.
 
-The decoder adapter uses internal interfaces from the Geovis SDK Worker. When changing the pinned SDK version, verify tile decoding, outlines, labels, and zoom in Ink.
+The decoder adapter uses internal interfaces from the Geovis SDK Worker. When changing the pinned SDK version, verify tile decoding, outlines, labels, and zoom in an AIUI app.
